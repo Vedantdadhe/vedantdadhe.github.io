@@ -348,6 +348,19 @@ footer{padding-bottom:95px}
 @media(max-width:1050px){.brand small{display:none}}
 @media(max-width:740px){.brand small{display:block;font-size:14px}.brand{gap:8px}#launch span{display:none}#launch{padding:0;width:48px;justify-content:center;right:14px;bottom:14px}#chat{inset:0;margin:auto}#prompts button{font-size:12px;padding:7px}#chatTitle{font-size:15px}}
 @media(max-width:390px){.brand small{display:none}}
+
+#detail{scroll-margin-top:100px;border-top:1px solid var(--line);margin-bottom:40px}
+#detail .paper{padding:22px 0 0}
+#detail p{max-width:68ch}
+#closeStudy{float:right;font-size:.9rem;color:var(--blue);padding:10px 0 10px 14px}
+#projectTitle:focus{outline:none}
+.askRow{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--blue);margin:10px 0 12px}
+#query{min-width:0;border:0;margin:0;padding:12px 0}
+.askRow button{white-space:nowrap;color:var(--blue);min-height:44px}
+#questions button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;justify-content:space-between;line-height:1.45;border-bottom:1px solid var(--line);padding:16px 0}
+#questions button:after{content:"→";color:var(--blue)}
+#questions button:hover{color:var(--blue)}
+@media(max-width:740px){#closeStudy{float:none;padding-left:0}#detail{scroll-margin-top:68px}}
 </style>
 <link rel="canonical" href="https://vedantdadhe.github.io/"><meta property="og:title" content="Vedant Dadhe | Machine Learning &amp; Embedded Systems"><meta property="og:description" content="Explore six engineering projects, from document forensics to acoustic wildlife monitoring."><meta property="og:type" content="website"><meta property="og:url" content="https://vedantdadhe.github.io/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vedant Dadhe","url":"https://vedantdadhe.github.io/","sameAs":["https://www.linkedin.com/in/vedant-dadhe-182114290/","https://github.com/Vedantdadhe"]}</script></head>
 <body>
@@ -411,13 +424,14 @@ footer{padding-bottom:95px}
 <div class="heading"><div><span class="sectionNo">01 / Portfolio</span><h2>Selected projects</h2></div>
 <div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">AI &amp; ML</button><button aria-pressed="false">Software</button><button aria-pressed="false">Embedded</button></div>
 </div>
-<div class="work"></div>
+<div id="detail" role="region" aria-label="Project details" hidden></div><div class="work"></div>
 </div></section>
 <section id="ask" class="block"><div class="wrap split">
 <div><span class="sectionNo">02 / Project Q&amp;A</span><h2>Ask about <br>my work<span>.</span></h2></div>
-<div><label class="micro" for="query">Find a question</label>
-<input type="search" id="query" placeholder="Try Python, accuracy or internships" autocomplete="off">
-<div id="questions"></div><p role="status" id="empty" hidden>No matching questions. Try a project name or <a href="#contact">email me</a>.</p></div>
+<div><form id="askForm"><label class="micro" for="query">Ask in chat</label>
+<div class="askRow"><input type="text" id="query" placeholder="Ask about a project or skill…" maxlength="600" autocomplete="off" required>
+<button type="submit">Send ↑</button></div></form>
+<div id="questions" aria-label="Suggested questions"></div></div>
 </div></section><section id="experience" class="block"><div class="wrap split">
 <h2><span class="sectionNo">03 / Internships</span>Experience</h2><div class="timeline">
 <article><div class="when">Started August 2025</div><h3>AI &amp; ML Intern</h3><b>Descam Cybersecurity LLP</b>
@@ -446,8 +460,8 @@ footer{padding-bottom:95px}
 </div></div></section>
 </main>
 <footer class="wrap"><span>© 2026 Vedant Dadhe · <a href="https://github.com/Vedantdadhe">GitHub</a></span><a href="#home">Back to top</a></footer>
-<dialog aria-labelledby="projectTitle"><form method="dialog"><button class="dismiss" aria-label="Close project"><svg><use href="#close"/></svg></button></form><div id="detail"></div></dialog><button id="launch" aria-label="Open portfolio chat" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 1-2zM8 9h9M8 13h5"/></svg><span>Ask about Vedant</span></button>
-<dialog id="chat" aria-labelledby="chatTitle">
+<button id="launch" aria-label="Open portfolio chat" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 1-2zM8 9h9M8 13h5"/></svg><span>Ask about Vedant</span></button>
+<dialog data-version="text-chat-7" id="chat" aria-labelledby="chatTitle">
 <div class="chatHead"><div><strong id="chatTitle">Vedant’s portfolio assistant</strong><small id="mode">Portfolio answers · Runs locally</small></div><button id="exitChat" aria-label="Close chat">×</button></div>
 <div id="log" role="log" aria-live="polite" aria-label="Chat messages" tabindex="0"></div>
 <div id="prompts"><button>Projects</button><button>Skills</button><button>Experience</button><button>LinkedIn</button></div>
@@ -599,32 +613,41 @@ samples.forEach(b=>b.onclick=()=>{
 verdict();
 projects.push(projects.shift());
 $('#case').onclick=()=>openStudy(5);
-const dialog=$('dialog');
+const studyPanel=$('#detail');
+let returnTo;
 
 const areas=['Computer vision','Predictive modelling','Web development','Natural language processing','Audio classification','Embedded ML'];
 function openStudy(n){
+ if($('#chat').open)return;
  const p=projects[n];
- $('#detail').innerHTML='<div class="cover">'+img(p)+'<span class="micro">Case 0'+(n+1)+' / '+areas[n]+'</span></div><div class="paper"><h2 id="projectTitle">'+p.title+'</h2>'+tags(p)+p.parts.map(([title,text],i)=>'<article><h3><span>0'+(i+1)+'</span> '+title+'</h3><p>'+text+'</p></article>').join('')+'<button id="nextStudy">Next case / '+projects[(n+1)%projects.length].title+' →</button></div>';
+ if(!studyPanel.contains(document.activeElement))returnTo=document.activeElement;
+ studyPanel.innerHTML='<div class="paper"><button id="closeStudy">Close details ×</button><h2 tabindex="-1" id="projectTitle">'+p.title+'</h2>'+tags(p)+p.parts.map(([title,text],i)=>'<article><h3><span>0'+(i+1)+'</span> '+title+'</h3><p>'+text+'</p></article>').join('')+'<button id="nextStudy">Next case / '+projects[(n+1)%projects.length].title+' →</button></div>';
  $('#nextStudy').onclick=()=>openStudy((n+1)%projects.length);
- if(!dialog.open)dialog.showModal();
- $('.dismiss').focus({preventScroll:true});
- dialog.scrollTop=0;
+ $('#closeStudy').onclick=()=>{
+  studyPanel.hidden=true;
+  returnTo?.focus();
+ };
+ studyPanel.hidden=false;
+ $('#projectTitle').focus({preventScroll:true});
+ studyPanel.scrollIntoView({block:'start'});
 }
+studyPanel.onkeydown=e=>{if(e.key==='Escape')$('#closeStudy').click()};
 projects.forEach((p,n)=>{
  const el=document.createElement('button');
  el.className='card';
- el.setAttribute('aria-haspopup','dialog');
+ el.setAttribute('aria-controls','detail');
  el.innerHTML='<span class="picture">'+img(p)+'<span class="micro">0'+(n+1)+' / '+areas[n]+'</span></span><span class="info"><span class="name">'+p.title+'</span><span class="blurb">'+p.blurb+'</span>'+tags(p)+'<span class="more">Read case study</span></span>';
  el.onclick=()=>openStudy(n);
  $('.work').append(el);
 });
-dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+
 $$('.filters button').forEach((b,i)=>b.onclick=()=>{
- $$('.filters button').forEach(it=>it.setAttribute('aria-pressed',it===b));
+ studyPanel.hidden=true;
+ $('.filters button').forEach(it=>it.setAttribute('aria-pressed',it===b));
  $$('.card').forEach((el,n)=>el.hidden=i!==0&&!projects[n].category.includes(b.textContent));
 });
 
-$('#read').onclick=()=>$('#case').click();
+$('#read').onclick=()=>openStudy(5);
 $('#vision').onclick=()=>openStudy(0);
 const wave=$('#wave'),pen=wave.getContext('2d');
 let phase=0;
@@ -667,26 +690,6 @@ const qa=[
  ['How does the student dashboard explain risk?', 'A reviewer can change attendance or grades while holding other inputs steady. The dashboard shows how the prediction changes. It cannot establish whether an intervention will prevent a student from dropping out.',1],
  ['Can the audio model recognise new sounds?', 'In my live audio experiment, CLAP compares a recording with text descriptions such as thunder and fireworks. I can try new descriptions without retraining. The best match can still be wrong, so I use a confidence threshold.',4]
 ];
-const rows=qa.map(([q,a,n],i)=>{
- const d=document.createElement('details');
- d.innerHTML='<summary>'+q+'</summary><p>'+a+'</p><button class="related">Read about '+projects[n].title+' →</button>';
- d.open=i===0;
- d.ontoggle=()=>{if(d.open)for(const other of rows)if(other!==d)other.open=false};
- d.querySelector('button').onclick=()=>openStudy(n);
- $('#questions').append(d);
- return d;
-});
-$('#query').oninput=e=>{
- const terms=e.target.value.trim().toLowerCase().split(/\s+/);
- rows.forEach((row,i)=>{
- const source=(row.textContent+' '+projects[qa[i][2]].stack.join(' ')).toLowerCase();
- row.hidden=!terms.every(word=>source.includes(word));
- });
- const first=rows.find((row,i)=>!row.hidden&&terms.every(w=>qa[i][0].toLowerCase().includes(w)))||rows.find(row=>!row.hidden);
- rows.forEach(row=>row.open=row===first);
- $('#empty').hidden=!!first;
-
-};
 const nav=$('nav'),menu=$('.menu');
 function setMenu(state){menu.setAttribute('aria-expanded',state);nav.classList.toggle('open',state)}
 menu.onclick=()=>setMenu(!nav.classList.contains('open'));
@@ -718,7 +721,27 @@ function message(text,user=false){
  return p;
 }
 message('Hi! I can help you explore Vedant’s work. Ask about a project, his internships, or how to get in touch.');
-$('#launch').onclick=()=>{chat.showModal();log.scrollTop=log.scrollHeight};
+function startChat(value){
+ if(!chat.open)chat.showModal();
+ if(value && !busy)send(value);
+ else log.scrollTop=log.scrollHeight;
+ box.focus({preventScroll:true});
+}
+$('#launch').onclick=()=>startChat();
+$('.ribbon a[href="#ask"]').onclick=e=>{e.preventDefault();startChat()};
+$('#askForm').onsubmit=e=>{
+ e.preventDefault();
+ const query=$('#query');
+ if(!query.value.trim()||busy)return;
+ startChat(query.value);
+ query.value='';
+};
+qa.forEach(([question])=>{
+ const suggestion=document.createElement('button');
+ suggestion.textContent=question;
+ suggestion.onclick=()=>startChat(question);
+ $('#questions').append(suggestion);
+});
 $('#exitChat').onclick=()=>chat.close();
 chat.onclick=e=>{if(e.target===chat)chat.close()};
 if(window.LanguageModel)LanguageModel.availability().then(s=>{
@@ -740,7 +763,7 @@ function answer(q){
  if(/github|git hub|source code|repositories/.test(q))return message('Vedant’s public repositories are at '+links.GitHub);
  if(/resum|résum|\bcv\b/.test(q))return message(bio+'\n\nTo read the full PDF, close the chat and select Résumé at the top of the page.');
  if(/contact|e.?mail|hire|hiring|available|availability|reach|connect|phone|salary|interview/.test(q))return message('For opportunities or availability, email Vedant at '+links.Email+'.');
- const number=q.match(/^(?:(?:tell me about |explain )?(?:project |number |case )?#?)([1-6])[.?!]?$/);
+ const number=q.match(/^(?:(?:tell me about |explain )?(?:project |number |case )?#?)0?([1-6])[.?!]?$/);
  const idx=number?Number(number[1])-1:terms.findIndex(re=>re.test(q));
  if(idx>=0)last=idx;
  if(idx>=0||last>=0&&!/descam|intern|experience|college|degree/.test(q)&&followUp.test(q)){
@@ -752,7 +775,7 @@ function answer(q){
   if(/stack|tools|technolog|libraries|languages|frameworks/.test(q))return message(p.title+' uses '+p.stack.slice(0,-1).join(', ')+' and '+p.stack.at(-1)+'.');
   const part=/limit|uncertaint|tell me more|risk of/.test(q)?2:/challenge|problem|why/.test(q)?0:1;
   const detail=p.parts[part][1].replace(/\bI\b/g,'Vedant').replace(/\bOur\b/g,'The team’s').replace(/\bour\b/g,'the team’s').replace(/\bwe\b/g,'the team');
-  return message(p.title+'\n'+detail);
+  return message(detail);
  }
  if(/project|portfolio|built|case stud|show me|what has/.test(q)&&!/descam|intern|uniconverge/.test(q)){
   last=-1;
@@ -767,9 +790,16 @@ function answer(q){
 async function send(value){
  const input=value.trim();if(!input||busy)return;
  box.value='';message(input,true);
- const q=input.toLowerCase();if(!followUp.test(q))last=-1;
+ const q=input.toLowerCase();
+ const preset=qa.find(([question])=>question.toLowerCase().replace(/\?$/,'')===q.replace(/\?$/,''));
+ if(preset){
+  last=preset[2];
+  message(preset[1].replace(/\bI\b/g,'Vedant').replace(/\bOur\b/g,'The team’s').replace(/\bmy\b/g,'Vedant’s'));
+  return;
+ }
+ if(!followUp.test(q))last=-1;
  const general=/^(what is|explain|define|how to|write|why is|teach me)\b/.test(q)&&!/vedant|\bhis\b|project|intern|college|contact|email|linkedin|github|resume|résumé|portfolio|wildlife|edusms|document forgery|spam classifier/.test(q);
- if((!general||terms.some(t=>t.test(q))||last>=0||/project|internship|skills|education|linkedin|github/.test(q))&&answer(q))return;
+ if((!general||/^(?:explain )?(?:case |project )?#?0?[1-6]$/.test(q)||terms.some(t=>t.test(q))||last>=0||/project|internship|skills|education|linkedin|github/.test(q))&&answer(q))return;
  if(ready){
   busy=true;form.querySelector('button').disabled=true;document.querySelectorAll('#prompts button').forEach(b=>b.disabled=true);
   const loading=message('Thinking on this device…');let model;
