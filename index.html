@@ -272,6 +272,48 @@ output.on{background:#ffdb98;color:#251905;border-color:transparent}
 @media(prefers-reduced-motion:reduce){.word path{animation:none}}
 
 #read svg{vertical-align:middle;width:18px;height:18px}
+
+nav{gap:clamp(14px,2.3vw,38px)}
+#home{padding-bottom:0}
+.ribbon{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:42px;padding:21px 0;color:var(--muted)}
+.ribbon a{color:var(--ink)}
+.ribbon a:hover,.related,#empty a,#ask h2 span,#nextStudy{color:var(--blue)}
+.ribbon a:after{content:" ↓";color:var(--blue)}
+.picture,.cover,.scene{background:#ff6c55;position:relative;isolation:isolate}
+.picture img,.cover img,.scene img{filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply;transition:filter .35s,transform .45s}
+.picture:after,.cover:after{position:absolute;inset:0;content:"";background:linear-gradient(transparent 55%,#100c0baf);pointer-events:none}
+.picture .micro,.cover .micro{position:absolute;bottom:14px;left:18px;z-index:1;color:white;text-shadow:0 1px 4px #000;background:#111e;padding:5px 8px;font-size:10px}
+.scene img{z-index:0}.scene:before{z-index:1;pointer-events:none}.badge,#case,.scan{z-index:2}
+.badge{background:#141111}.badge:before{background:var(--blue)}
+.card:hover img,.card:focus-visible img{mix-blend-mode:normal;filter:none}
+.card{border:0;background:transparent;border-bottom:1px solid var(--line)}
+.info{padding:20px 0 24px}.name{font-size:clamp(1.33rem,2vw,1.85rem);letter-spacing:-.045em;font-weight:400}
+.work{gap:42px 30px}.tags span{background:transparent;border:1px solid var(--line);color:#ddd}
+#ask{background:#191716}
+#query{width:100%;font:inherit;background:transparent;border:0;border-bottom:1px solid #716763;padding:12px 0 16px;color:var(--ink);border-radius:0}
+#query::placeholder{color:#aaa}
+details{border-bottom:1px solid #423936}
+summary{list-style:none;font-size:clamp(1.06rem,1.54vw,1.3rem);cursor:pointer;display:flex;justify-content:space-between;gap:18px;padding:21px 0;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--blue)}details[open] summary:after{content:"−"}
+.related,#nextStudy{padding:12px 0 23px;text-align:left}
+dialog{width:min(840px,92%);background:#151515}
+#detail .cover{padding:0}
+#detail .cover img{height:clamp(125px,24vh,240px)}
+#detail .paper{padding:clamp(18px,4vw,42px)}
+#detail h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:400}
+#detail article{display:grid;grid-template-columns:32% 1fr;gap:20px;border-top:1px solid var(--line);padding-top:21px;margin-top:22px}
+#detail h3{margin:0;line-height:1.35}
+#detail h3 span{display:block;font:12px monospace;color:var(--blue);margin-bottom:7px}
+#nextStudy{margin-top:20px;border-top:1px solid var(--line);padding:20px 0 0;width:100%}
+.dismiss{background:black;color:white}
+.bio dl{grid-template-columns:1fr 1fr;gap:22px}
+.bio dl div{border-top:1px solid var(--line);padding:18px 0}
+.bio dt{color:var(--blue);margin-bottom:6px}
+@media(max-width:990px){nav{gap:14px}nav a{font-size:10px}.work{gap:28px 20px}.bio dl{display:grid}}
+@media(max-width:740px){nav.open{gap:0}.ribbon{font-size:10px;gap:10px;margin-top:26px}.ribbon span{display:none}.bio dl{display:block}#detail article{display:block}#detail h3{margin:0 0 8px}#detail h3 span{display:inline}#ask h2 br{display:none}#ask h2 br:after{content:" "}.related{font-size:.92rem}#query{font-size:1rem}.info{padding:16px 0 22px}}
+
+#query{margin-top:12px;padding-inline:8px}#ask label{display:block}
 </style>
 </head>
 <body>
@@ -286,7 +328,7 @@ output.on{background:#ffdb98;color:#251905;border-color:transparent}
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="#home" aria-label="Vedant Dadhe home">V<span>.</span>D</a>
-<nav id="nav"><a href="#home" class="active">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+<nav id="nav"><a href="#home" class="active">Home</a><a href="#projects">Projects</a><a href="#ask">Q&amp;A</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
 <a href="#contact" class="btn dark"><svg><use href="#mail"/></svg>Get in touch</a>
 <button class="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
 </div></header>
@@ -309,7 +351,7 @@ output.on{background:#ffdb98;color:#251905;border-color:transparent}
 <div class="plot"><span class="micro">Fig. 01 / Signal study</span><canvas aria-hidden="true" id="wave" width="850" height="850"></canvas><button id="shift" aria-label="Change waveform">↻ &nbsp; Change signal</button></div>
 <div class="focus"><a href="#field"><span class="micro">01 / Edge AI</span><strong>Audio detection</strong><p>Classifying sound on a microcontroller in the field.</p></a>
 <button id="vision"><span class="micro">02 / Computer vision</span><strong>Document analysis</strong><p>Finding traces of editing in scanned pages.</p></button></div>
-</div></div></section>
+</div><div class="micro ribbon"><a href="#projects">06 case studies</a><span>Machine learning + embedded systems</span><a href="#ask">Ask about my work</a></div></div></section>
 <section id="field" class="block"><div class="wrap study"><div><span class="sectionNo">Featured study / TinyML</span><h2>When should a sensor alert a ranger?</h2><p>Our team built a forest monitoring prototype that checks audio locally on an ESP32-S3. To reduce false alarms, we require two of three predictions to agree before sending an alert.</p>
 <div class="stats"><div>95.05%<small>Recall</small></div><div>98.75%<small>Precision</small></div></div><p class="note">Measured on 1,334 development clips. Field performance may vary.</p>
 <button id="read">Read the case study <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div><aside class="feature" aria-label="Interactive wildlife project">
@@ -337,28 +379,33 @@ output.on{background:#ffdb98;color:#251905;border-color:transparent}
 </div>
 <div class="work"></div>
 </div></section>
-<section id="experience" class="block"><div class="wrap split">
-<h2><span class="sectionNo">02 / Internships</span>Experience</h2><div class="timeline">
+<section id="ask" class="block"><div class="wrap split">
+<div><span class="sectionNo">02 / Project Q&amp;A</span><h2>Ask about <br>my work<span>.</span></h2></div>
+<div><label class="micro" for="query">Find a question</label>
+<input type="search" id="query" placeholder="Try Python, accuracy or internships" autocomplete="off">
+<div id="questions"></div><p role="status" id="empty" hidden>No matching questions. Try a project name or <a href="#contact">email me</a>.</p></div>
+</div></section><section id="experience" class="block"><div class="wrap split">
+<h2><span class="sectionNo">03 / Internships</span>Experience</h2><div class="timeline">
 <article><div class="when">Started August 2025</div><h3>AI &amp; ML Intern</h3><b>Descam Cybersecurity LLP</b>
 <p>I prepared datasets, trained models in Python and compared their predictions across training runs. I also built a tool that lets the team issue certificates in batches and verify them with QR codes.</p></article>
 <article><div class="when">June – July 2026</div><h3>Data Science &amp; Python Intern</h3><b>UniConverge Technologies Pvt. Ltd.</b>
 <p>I completed six weeks of hands-on training in Python, working through exercises in data analysis and machine learning.</p></article>
 </div></div></section>
 <section id="about" class="block"><div class="wrap split">
-<h2><span class="sectionNo">03 / Education &amp; skills</span>About me</h2><div class="bio">
+<h2><span class="sectionNo">04 / Education &amp; skills</span>About me</h2><div class="bio">
 <p>I’m Vedant, an electronics and telecommunication engineering student in Nagpur. I’m interested in what happens after a model makes a prediction.</p>
 <p>For our wildlife monitoring prototype, that meant deciding when a sound should trigger an alert. For my student dashboard, it meant helping a reviewer see how attendance and grades affect a risk estimate.</p>
 <h3>Education</h3>
 <p><strong>B.Tech in Electronics &amp; Telecommunication Engineering</strong><br>St. Vincent Pallotti College of Engineering and Technology, Nagpur<br>2023 – 2027 (expected)</p>
 <p>Sunflag School, Bhandara · CBSE Class XII, 2023</p>
 <h3>Skills &amp; tools</h3>
-<dl><dt>Programming</dt><dd>Python, C++, Git, GitHub</dd>
-<dt>Machine learning</dt><dd>scikit-learn, TensorFlow, Keras, computer vision, NLP</dd>
-<dt>Web applications</dt><dd>FastAPI, Dash, React, Next.js, Supabase, PostgreSQL</dd>
-<dt>Embedded systems</dt><dd>ESP32, TinyML, signal processing, KiCad</dd></dl>
+<dl><div><dt>Programming</dt><dd>Python, C++, Git, GitHub</dd></div>
+<div><dt>Machine learning</dt><dd>scikit-learn, TensorFlow, Keras, computer vision, NLP</dd></div>
+<div><dt>Web applications</dt><dd>FastAPI, Dash, React, Next.js, Supabase, PostgreSQL</dd></div>
+<div><dt>Embedded systems</dt><dd>ESP32, TinyML, signal processing, KiCad</dd></div></dl>
 </div></div></section>
 <section id="contact" class="block"><div class="wrap split">
-<h2><span class="sectionNo">04 / Contact</span>Get in touch</h2><div>
+<h2><span class="sectionNo">05 / Contact</span>Get in touch</h2><div>
 <p>Have a role in machine learning or software development, or a question about a project? Send me an email.</p>
 <div class="email"><a href="mailto:vedantdofficial@gmail.com">vedantdofficial@gmail.com</a><button id="copyBtn" aria-label="Copy email address" title="Copy email address"><svg><use href="#copy"/></svg></button></div>
 <span id="message" role="status"></span>
@@ -511,17 +558,24 @@ samples.forEach(b=>b.onclick=()=>{
 });
 verdict();
 projects.push(projects.shift());
-$('#case').onclick=()=>$('.card:last-child').click();
+$('#case').onclick=()=>openStudy(5);
 const dialog=$('dialog');
-projects.forEach(p=>{
+
+const areas=['Computer vision','Predictive modelling','Web development','Natural language processing','Audio classification','Embedded ML'];
+function openStudy(n){
+ const p=projects[n];
+ $('#detail').innerHTML='<div class="cover">'+img(p)+'<span class="micro">Case 0'+(n+1)+' / '+areas[n]+'</span></div><div class="paper"><h2 id="projectTitle">'+p.title+'</h2>'+tags(p)+p.parts.map(([title,text],i)=>'<article><h3><span>0'+(i+1)+'</span> '+title+'</h3><p>'+text+'</p></article>').join('')+'<button id="nextStudy">Next case / '+projects[(n+1)%projects.length].title+' →</button></div>';
+ $('#nextStudy').onclick=()=>openStudy((n+1)%projects.length);
+ if(!dialog.open)dialog.showModal();
+ $('.dismiss').focus({preventScroll:true});
+ dialog.scrollTop=0;
+}
+projects.forEach((p,n)=>{
  const el=document.createElement('button');
  el.className='card';
  el.setAttribute('aria-haspopup','dialog');
- el.innerHTML='<span class="picture">'+img(p)+'</span><span class="info"><span class="name">'+p.title+'</span><span class="blurb">'+p.blurb+'</span>'+tags(p)+'<span class="more">Read case study</span></span>';
- el.onclick=()=>{
-  $('#detail').innerHTML=img(p)+'<div><h2 id="projectTitle">'+p.title+'</h2>'+tags(p)+p.parts.map(([title,text])=>'<h3>'+title+'</h3><p>'+text+'</p>').join('')+'</div>';
-  dialog.showModal();dialog.scrollTop=0;
- };
+ el.innerHTML='<span class="picture">'+img(p)+'<span class="micro">0'+(n+1)+' / '+areas[n]+'</span></span><span class="info"><span class="name">'+p.title+'</span><span class="blurb">'+p.blurb+'</span>'+tags(p)+'<span class="more">Read case study</span></span>';
+ el.onclick=()=>openStudy(n);
  $('.work').append(el);
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
@@ -531,7 +585,7 @@ $$('.filters button').forEach((b,i)=>b.onclick=()=>{
 });
 
 $('#read').onclick=()=>$('#case').click();
-$('#vision').onclick=()=>$('.card').click();
+$('#vision').onclick=()=>openStudy(0);
 const wave=$('#wave'),pen=wave.getContext('2d');
 let phase=0;
 function render(q){
@@ -562,6 +616,36 @@ $('#shift').onclick=()=>{
  if(ratio<1)raf=requestAnimationFrame(step);
  }
  step(start);
+};
+
+const qa=[
+ ['Which project combines hardware and machine learning?', 'Our wildlife prototype runs a neural network on an ESP32-S3. The device checks sound locally, so it can flag a possible gunshot without streaming a continuous recording.',5],
+ ['How did you measure the wildlife detector’s accuracy?', 'On 1,334 development clips, the model caught 95.05% of gunshot examples (recall). Of the examples it flagged, 98.75% were gunshots (precision). A field trial would tell us more about how weather and background noise affect those results.',5],
+ ['How does the document scanner spot edits?', 'One model examines the scanned image. A second checks what changes after JPEG compression. I combined the two sets of features to flag pages for review. Rescanning can also introduce artifacts, so a flag alone cannot prove forgery.',0],
+ ['Where have you used Python?', 'I used Python to build machine learning pipelines, Dash interfaces and a FastAPI service. For the SMS classifier, I packaged text processing, classification and the decision threshold together so the web app uses the same steps as training.',3],
+ ['What did you build during your internships?', 'At Descam Cybersecurity, I prepared datasets, compared model predictions and built a tool to issue and verify certificates. At UniConverge, I completed six weeks of Python and data science training.',2],
+ ['How does the student dashboard explain risk?', 'A reviewer can change attendance or grades while holding other inputs steady. The dashboard shows how the prediction changes. It cannot establish whether an intervention will prevent a student from dropping out.',1],
+ ['Can the audio model recognise new sounds?', 'In my live audio experiment, CLAP compares a recording with text descriptions such as thunder and fireworks. I can try new descriptions without retraining. The best match can still be wrong, so I use a confidence threshold.',4]
+];
+const rows=qa.map(([q,a,n],i)=>{
+ const d=document.createElement('details');
+ d.innerHTML='<summary>'+q+'</summary><p>'+a+'</p><button class="related">Read about '+projects[n].title+' →</button>';
+ d.open=i===0;
+ d.ontoggle=()=>{if(d.open)for(const other of rows)if(other!==d)other.open=false};
+ d.querySelector('button').onclick=()=>openStudy(n);
+ $('#questions').append(d);
+ return d;
+});
+$('#query').oninput=e=>{
+ const terms=e.target.value.trim().toLowerCase().split(/\s+/);
+ rows.forEach((row,i)=>{
+ const source=(row.textContent+' '+projects[qa[i][2]].stack.join(' ')).toLowerCase();
+ row.hidden=!terms.every(word=>source.includes(word));
+ });
+ const first=rows.find((row,i)=>!row.hidden&&terms.every(w=>qa[i][0].toLowerCase().includes(w)))||rows.find(row=>!row.hidden);
+ rows.forEach(row=>row.open=row===first);
+ $('#empty').hidden=!!first;
+
 };
 const nav=$('nav'),menu=$('.menu');
 function setMenu(state){menu.setAttribute('aria-expanded',state);nav.classList.toggle('open',state)}
